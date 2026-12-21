@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T20:00Z (merge upstream #285-#288; renumber #134-#137 guards to 9.140-9.143)
+Last updated: 2026-12-21T09:58Z (close 9.147 with focused ends_body boundary tests)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1132,6 +1132,11 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   URLs and `mailto:`, resolves relative files and GitHub-style heading fragments, reports
   source file, line and target, and proves it fails on a temporary copy with one heading
   renamed. **Issue:** #137.
+- [x] **9.147** Pin `ends_body` boundary behaviour in `scripts/check_action.py:72`. Done-when:
+  `tests/test_scripts_check_actionpy_ends_body.py` calls `ends_body()` with same-level YAML
+  key/list boundaries and with a representative more-indented shell line, asserting the
+  returned boundary booleans. Production code, escaping, and the hidden state comment are
+  unchanged. **Issue:** #199.
 
 - [x] **9.128** Put the ROADMAP changelog back in date order and keep it there. Done-when: section 8 rows are non-increasing by date with existing intra-date order left alone, the stray blank line inside the changelog table is gone, and `tests/test_roadmap_changelog_order.py` extracts only section 8, collects every `| YYYY-MM-DD |` row across blank lines, and names both row dates when order breaks. **Issue:** #142.
 - [x] **9.129** Hold the mypy target list to the scripts tree. Done-when: `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` appear in the explicit `pyproject.toml` mypy files list, `mypy` succeeds on the expanded list, and `tests/test_mypy_targets.py` fails when a script is added to the tree and not the list and when a listed file is deleted. **Issue:** #143.
@@ -1219,7 +1224,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 142 | 142 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 143 | 143 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1228,6 +1233,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-21T09:58Z | Add focused boundary and representative unit tests for `check_action.ends_body` (#199), proving same-level YAML keys and step items end a `run:` body while a more-indented shell line remains inside it. No production code, escaping, or hidden state comment changes; regenerate the progress table and README metrics. | 9.147 |
 | 2026-12-19T20:00Z | Merge upstream #285-#288 (exit code table, site input interface, README case count guard, CONTRIBUTING checks list) with the four integrity guards for #134-#137. Renumber those four rows to 9.140-9.143, complete upstream rows 9.136-9.139 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1129 tests. | 9.136, 9.137, 9.138, 9.139, 9.140, 9.141, 9.142, 9.143 |
 | 2026-12-19T19:00Z | Merge upstream #280-#284 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard, site builder pins, Wave packet claims) with the four integrity guards for #134-#137. Renumber those four rows to 9.136-9.139, complete upstream rows 9.132-9.135 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1118 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137, 9.138, 9.139 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
